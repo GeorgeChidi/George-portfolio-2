@@ -680,162 +680,397 @@ body{
     font-weight:600;
 }
 
-/* =========================
-   PROJECTS
-========================= */
+/*=========================================
+            PROJECTS SECTION
+=========================================*/
 
 .projects{
-    width:min(1200px,90%);
-    margin:7rem auto;
+    width:min(1300px,92%);
+    margin:8rem auto;
 }
 
 .projects-header{
-    max-width:750px;
-    margin:auto;
     text-align:center;
-    margin-bottom:5rem;
+    max-width:850px;
+    margin:0 auto 6rem;
 }
 
-.projects-header h2{
-    margin:1rem 0;
-    font-size:clamp(2.2rem,5vw,3.2rem);
+.projects-tag{
+    display:inline-block;
+    padding:.45rem 1rem;
+    background:#DBEAFE;
+    color:#2563EB;
+    border-radius:999px;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:1rem;
 }
 
-.projects-header p{
+.projects-title{
+    font-size:clamp(2.3rem,5vw,4rem);
+    color:#0F172A;
+    margin-bottom:1.2rem;
+    line-height:1.1;
+}
+
+.projects-text{
     color:#64748B;
-    line-height:1.8;
+    line-height:1.9;
+    font-size:1.05rem;
 }
 
-.project-card{
+/*=========================
+PROJECT LAYOUT
+==========================*/
+
+.project-showcase{
     display:grid;
     grid-template-columns:1fr;
-    gap:3rem;
+    gap:2.5rem;
     align-items:center;
-    margin-bottom:6rem;
+    margin-bottom:7rem;
 }
 
-.browser{
+.project-video-wrapper{
     position:relative;
     overflow:hidden;
-    border-radius:20px;
-    box-shadow:0 25px 50px rgba(15,23,42,.15);
-    transition:.35s;
+    border-radius:22px;
+    box-shadow:0 25px 70px rgba(15,23,42,.15);
+    transition:.4s;
 }
 
-.browser:hover{
-    transform:translateY(-10px);
+.project-video-wrapper:hover{
+    transform:translateY(-8px);
 }
 
-.browser-top{
-    height:42px;
-    background:#E2E8F0;
-    display:flex;
-    align-items:center;
-    gap:.5rem;
-    padding:0 1rem;
-}
-
-.browser-top span{
-    width:12px;
-    height:12px;
-    border-radius:50%;
-}
-
-.browser-top span:nth-child(1){background:#FF5F57;}
-.browser-top span:nth-child(2){background:#FEBC2E;}
-.browser-top span:nth-child(3){background:#28C840;}
-
-.browser img{
+.project-video{
     width:100%;
     display:block;
+    border-radius:22px;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    background:#000;
+    cursor:pointer;
 }
 
-.project-overlay{
+/*=========================
+NUMBER BADGE
+==========================*/
+
+.project-number{
     position:absolute;
-    inset:0;
-    background:rgba(15,23,42,.82);
+    top:20px;
+    left:20px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:rgba(15,23,42,.9);
+    backdrop-filter:blur(10px);
+    color:#fff;
     display:flex;
     justify-content:center;
     align-items:center;
-    gap:1rem;
-    opacity:0;
-    transition:.35s;
-}
-
-.browser:hover .project-overlay{
-    opacity:1;
-}
-
-.project-overlay a{
-    text-decoration:none;
-    color:#fff;
-    background:#2563EB;
-    padding:.8rem 1.4rem;
-    border-radius:8px;
-    font-weight:600;
-}
-
-.project-label{
-    color:#2563EB;
     font-weight:700;
-    text-transform:uppercase;
+    font-size:1rem;
     letter-spacing:1px;
 }
 
-.project-content h3{
-    margin:.75rem 0 1rem;
-    font-size:2rem;
+/*=========================
+CONTENT
+==========================*/
+
+.project-details{
+    display:flex;
+    flex-direction:column;
 }
 
-.project-tags,
+.project-category{
+    color:#2563EB;
+    font-size:.82rem;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:1rem;
+}
+
+.project-details h3{
+    font-size:clamp(2rem,4vw,3rem);
+    color:#0F172A;
+    margin-bottom:1.3rem;
+    line-height:1.15;
+}
+
+.project-details p{
+    color:#64748B;
+    line-height:1.9;
+    font-size:1rem;
+    margin-bottom:2rem;
+}
+
+/*=========================
+TECH STACK
+==========================*/
+
 .tech-stack{
     display:flex;
     flex-wrap:wrap;
     gap:.75rem;
-    margin:1rem 0 2rem;
+    margin-bottom:2rem;
 }
 
-.project-tags span,
 .tech-stack span{
-    padding:.45rem .9rem;
+    padding:.65rem 1rem;
+    background:#EFF6FF;
+    color:#2563EB;
     border-radius:999px;
-    background:#DBEAFE;
-    color:#2563EB;
+    font-size:.88rem;
     font-weight:600;
-    font-size:.85rem;
 }
 
-.project-content h4{
-    margin:1.5rem 0 .5rem;
-    color:#0F172A;
+/*=========================
+PROJECT LINKS
+==========================*/
+
+.project-footer{
+    display:flex;
+    flex-wrap:wrap;
+    gap:1rem;
+    margin-top:.5rem;
 }
 
-.project-content p{
-    color:#64748B;
-    line-height:1.8;
+.project-footer a{
+    text-decoration:none;
+    padding:.95rem 1.4rem;
+    border-radius:10px;
+    font-weight:600;
+    transition:.3s ease;
 }
 
-.coming-card{
-    width:100%;
-    border:2px dashed #CBD5E1;
-    border-radius:20px;
-    padding:5rem 2rem;
-    text-align:center;
+/* Primary Button */
+
+.project-footer a:first-child{
+    background:#2563EB;
+    color:#fff;
 }
 
-.coming-card i{
-    font-size:4rem;
+.project-footer a:first-child:hover{
+    background:#1D4ED8;
+    transform:translateY(-4px);
+}
+
+/* Secondary Button */
+
+.project-footer a:nth-child(2){
+    background:#EFF6FF;
     color:#2563EB;
-    margin-bottom:1rem;
 }
 
-.coming-card h3{
-    font-size:2rem;
-    margin-bottom:1rem;
+.project-footer a:nth-child(2):hover{
+    background:#DBEAFE;
+    transform:translateY(-4px);
 }
 
-.coming-card p{
-    color:#64748B;
+/* Third Button */
+
+.project-footer a:nth-child(3){
+    border:1px solid #CBD5E1;
+    color:#475569;
+}
+
+.project-footer a:nth-child(3):hover{
+    border-color:#2563EB;
+    color:#2563EB;
+    transform:translateY(-4px);
+}
+
+.project-video-wrapper{
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+}
+
+/* play button */
+
+.play-btn{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:74px;
+
+    height:74px;
+
+    border-radius:50%;
+
+    border:none;
+
+    background:rgba(255,255,255,.15);
+
+    backdrop-filter:blur(18px);
+
+    color:#fff;
+
+    font-size:1.35rem;
+
+    z-index:10;
+
+    transition:.35s;
+
+}
+
+.play-btn:hover{
+
+    transform:translate(-50%,-50%) scale(1.1);
+
+}
+
+.play-btn.hide{
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+/* demo badge */
+
+.demo-badge{
+
+    position:absolute;
+
+    top:18px;
+
+    left:18px;
+
+    z-index:10;
+
+    padding:.45rem .9rem;
+
+    background:#c8f065;
+
+    color:#111;
+
+    border-radius:40px;
+
+    font-size:.72rem;
+
+    font-weight:700;
+
+    letter-spacing:.12em;
+
+}
+
+/* category */
+
+.video-tag{
+
+    position:absolute;
+
+    right:18px;
+
+    top:18px;
+
+    z-index:10;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(12px);
+
+    color:#fff;
+
+    padding:.45rem .9rem;
+
+    border-radius:30px;
+
+    font-size:.7rem;
+
+    letter-spacing:.12em;
+
+}
+
+/* progress */
+
+.video-progress{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:rgba(255,255,255,.15);
+
+}
+
+.video-progress span{
+
+    display:block;
+
+    width:0;
+
+    height:100%;
+
+    background:#c8f065;
+
+}
+
+/* hover */
+
+.project-video{
+
+    transition:.6s;
+
+}
+
+.project-video-wrapper:hover .project-video{
+
+    transform:scale(1.05);
+
+}
+
+/* fade animation */
+
+.project-showcase{
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:1s;
+
+}
+
+.project-showcase.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+
+/*=========================
+DIVIDER
+==========================*/
+
+.project-showcase:not(:last-child){
+    padding-bottom:6rem;
+    border-bottom:1px solid #E2E8F0;
 }
 
 /* =========================
@@ -1177,6 +1412,16 @@ body{
         grid-template-columns:repeat(2,1fr);
     }
 
+    .project-showcase{
+        gap:3rem;
+    }
+
+    .project-number{
+        width:64px;
+        height:64px;
+        font-size:1.05rem;
+    }
+
     .footer-content{
         grid-template-columns:2fr 1fr 1fr;
     }
@@ -1252,6 +1497,24 @@ body{
 
     .skill-grid{
         grid-template-columns:repeat(3,1fr);
+    }
+
+        .project-showcase{
+        grid-template-columns:1.15fr .85fr;
+        gap:5rem;
+        align-items:center;
+    }
+
+    .project-showcase.reverse .project-video-wrapper{
+        order:2;
+    }
+
+    .project-showcase.reverse .project-details{
+        order:1;
+    }
+
+    .project-video{
+        min-height:420px;
     }
 
 }

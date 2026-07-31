@@ -259,3 +259,131 @@ behavior:"smooth"
 });
 
 });
+
+const videos = document.querySelectorAll(".project-video");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        const video = entry.target;
+
+        if (entry.isIntersecting) {
+
+            video.play().catch(() => {});
+
+        } else {
+
+            video.pause();
+
+        }
+
+    });
+
+}, {
+    threshold: 0.55
+});
+
+videos.forEach(video => {
+
+    observer.observe(video);
+
+    video.addEventListener("mouseenter", () => {
+
+        video.currentTime = 0;
+
+        video.play();
+
+    });
+
+    video.addEventListener("mouseleave", () => {
+
+        video.pause();
+
+    });
+
+});
+
+const projects = document.querySelectorAll(".project-showcase");
+
+const observer = new IntersectionObserver(entries=>{
+
+    entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+
+            entry.target.classList.add("show");
+
+        }
+
+    });
+
+},{
+    threshold:.2
+});
+
+projects.forEach(card=>{
+
+    observer.observe(card);
+
+});
+
+const videos = document.querySelectorAll(".project-video");
+
+videos.forEach(video=>{
+
+    const wrapper = video.closest(".project-video-wrapper");
+
+    const playBtn = wrapper.querySelector(".play-btn");
+
+    const progress = wrapper.querySelector(".video-progress span");
+
+    wrapper.addEventListener("mouseenter",()=>{
+
+        video.currentTime=0;
+
+        video.play();
+
+    });
+
+    wrapper.addEventListener("mouseleave",()=>{
+
+        video.pause();
+
+    });
+
+    wrapper.addEventListener("click",()=>{
+
+        if(video.paused){
+
+            video.play();
+
+        }else{
+
+            video.pause();
+
+        }
+
+    });
+
+    video.addEventListener("play",()=>{
+
+        playBtn.classList.add("hide");
+
+    });
+
+    video.addEventListener("pause",()=>{
+
+        playBtn.classList.remove("hide");
+
+    });
+
+    video.addEventListener("timeupdate",()=>{
+
+        const percent=(video.currentTime/video.duration)*100;
+
+        progress.style.width=percent+"%";
+
+    });
+
+});
