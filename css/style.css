@@ -747,11 +747,18 @@ PROJECT LAYOUT
 .project-video{
     width:100%;
     display:block;
-    border-radius:22px;
     aspect-ratio:16/9;
     object-fit:cover;
+
+    border-radius:22px;
+
+    transition:
+        transform .6s ease,
+        filter .35s ease;
+
     background:#000;
-    cursor:pointer;
+     position:relative;
+    z-index:1;
 }
 
 /*=========================
@@ -896,52 +903,68 @@ PROJECT LINKS
 
 }
 
+.project-video-wrapper::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        to top,
+        rgba(15,23,42,.18),
+        transparent 35%
+    );
+
+    pointer-events:none;
+}
+
+.project-video::-webkit-media-controls{
+    display:none !important;
+}
+
+.project-video-wrapper:hover .project-video{
+    transform:scale(1.03);
+    filter:brightness(1.08);
+}
+
 /* play button */
 
 .play-btn{
-
     position:absolute;
+    inset:0;
+    margin:auto;
 
-    top:50%;
-
-    left:50%;
-
-    transform:translate(-50%,-50%);
-
-    width:74px;
-
-    height:74px;
-
-    border-radius:50%;
+    width:78px;
+    height:78px;
 
     border:none;
+    border-radius:50%;
 
-    background:rgba(255,255,255,.15);
-
-    backdrop-filter:blur(18px);
+    background:rgba(15,23,42,.45);
+    backdrop-filter:blur(16px);
 
     color:#fff;
+    font-size:1.5rem;
 
-    font-size:1.35rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 
-    z-index:10;
+    cursor:pointer;
 
     transition:.35s;
 
+    z-index:1000;
+    
 }
 
 .play-btn:hover{
-
-    transform:translate(-50%,-50%) scale(1.1);
-
+    transform:scale(1.08);
+    background:rgba(37,99,235,.8);
 }
 
 .play-btn.hide{
-
     opacity:0;
-
-    pointer-events:none;
-
+    visibility:hidden;
 }
 
 /* demo badge */
@@ -1003,57 +1026,33 @@ PROJECT LINKS
 /* progress */
 
 .video-progress{
-
     position:absolute;
-
     left:0;
-
     bottom:0;
 
     width:100%;
-
-    height:5px;
+    height:4px;
 
     background:rgba(255,255,255,.15);
 
+    overflow:hidden;
 }
 
 .video-progress span{
-
     display:block;
-
-    width:0;
-
+    width:0%;
     height:100%;
 
-    background:#c8f065;
+    background:#2563EB;
 
-}
-
-/* hover */
-
-.project-video{
-
-    transition:.6s;
-
-}
-
-.project-video-wrapper:hover .project-video{
-
-    transform:scale(1.05);
-
+    transition:width .1s linear;
 }
 
 /* fade animation */
 
 .project-showcase{
-
-    opacity:0;
-
-    transform:translateY(80px);
-
-    transition:1s;
-
+    opacity:1;
+    transform:none;
 }
 
 .project-showcase.show{

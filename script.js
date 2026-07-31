@@ -56,7 +56,7 @@ type();
 
 const counters=document.querySelectorAll(".counter");
 
-const observer=new IntersectionObserver((entries)=>{
+const counterObserver=new IntersectionObserver((entries)=>{
 
     entries.forEach(entry=>{
 
@@ -92,7 +92,7 @@ const observer=new IntersectionObserver((entries)=>{
 
             });
 
-            observer.disconnect();
+            counterObserver.disconnect();
 
         }
 
@@ -100,7 +100,7 @@ const observer=new IntersectionObserver((entries)=>{
 
 },{threshold:.5});
 
-observer.observe(document.querySelector(".about"));
+counterObserver.observe(document.querySelector(".about"));
 
 /*==========================
 ELEMENTS
@@ -112,7 +112,7 @@ const progressBar=document.getElementById("progress-bar");
 
 const loader=document.getElementById("loader");
 
-const hamburger=document.querySelector(".hamburger-btn");
+const hamburger = document.querySelector(".menu-btn");
 
 const navLinks=document.querySelector(".nav-links");
 
@@ -262,74 +262,6 @@ behavior:"smooth"
 
 const videos = document.querySelectorAll(".project-video");
 
-const observer = new IntersectionObserver((entries) => {
-
-    entries.forEach(entry => {
-
-        const video = entry.target;
-
-        if (entry.isIntersecting) {
-
-            video.play().catch(() => {});
-
-        } else {
-
-            video.pause();
-
-        }
-
-    });
-
-}, {
-    threshold: 0.55
-});
-
-videos.forEach(video => {
-
-    observer.observe(video);
-
-    video.addEventListener("mouseenter", () => {
-
-        video.currentTime = 0;
-
-        video.play();
-
-    });
-
-    video.addEventListener("mouseleave", () => {
-
-        video.pause();
-
-    });
-
-});
-
-const projects = document.querySelectorAll(".project-showcase");
-
-const observer = new IntersectionObserver(entries=>{
-
-    entries.forEach(entry=>{
-
-        if(entry.isIntersecting){
-
-            entry.target.classList.add("show");
-
-        }
-
-    });
-
-},{
-    threshold:.2
-});
-
-projects.forEach(card=>{
-
-    observer.observe(card);
-
-});
-
-const videos = document.querySelectorAll(".project-video");
-
 videos.forEach(video=>{
 
     const wrapper = video.closest(".project-video-wrapper");
@@ -338,51 +270,79 @@ videos.forEach(video=>{
 
     const progress = wrapper.querySelector(".video-progress span");
 
-    wrapper.addEventListener("mouseenter",()=>{
+   wrapper.addEventListener("mouseenter", () => {
 
-        video.currentTime=0;
+    video.currentTime = 0;
+    video.muted = true;
+    video.play();
 
-        video.play();
+    playBtn.classList.add("hide");
 
     });
 
-    wrapper.addEventListener("mouseleave",()=>{
+  wrapper.addEventListener("mouseleave", () => {
+
+    video.pause();
+    video.currentTime = 0;
+
+    playBtn.classList.remove("hide");
+
+    });
+
+    playBtn.addEventListener("click", (e) => {
+
+    e.stopPropagation();
+
+    if (video.paused) {
+
+        video.muted = false;
+        video.play();
+        playBtn.classList.add("hide");
+
+    } else {
 
         video.pause();
+        playBtn.classList.remove("hide");
+
+    }
 
     });
-
-    wrapper.addEventListener("click",()=>{
+    video.addEventListener("click",()=>{
 
         if(video.paused){
 
             video.play();
 
-        }else{
+            playBtn.classList.add("hide");
+
+        }
+
+        else{
 
             video.pause();
+
+            playBtn.classList.remove("hide");
 
         }
 
     });
 
-    video.addEventListener("play",()=>{
+    video.addEventListener("timeupdate",()=>{
 
-        playBtn.classList.add("hide");
+        if(video.duration){
+
+            progress.style.width =
+            (video.currentTime/video.duration)*100 + "%";
+
+        }
 
     });
 
-    video.addEventListener("pause",()=>{
+    video.addEventListener("ended",()=>{
 
         playBtn.classList.remove("hide");
 
-    });
-
-    video.addEventListener("timeupdate",()=>{
-
-        const percent=(video.currentTime/video.duration)*100;
-
-        progress.style.width=percent+"%";
+        progress.style.width="0%";
 
     });
 
